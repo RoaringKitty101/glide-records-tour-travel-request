@@ -1,0 +1,55 @@
+Build out a tour travel request app for Glide Records Music, an independent record label, so crew and artists can submit travel for tour dates. The scoped app already exists. Create everything below inside it.
+
+## Data model
+
+Create one table called Travel Request with these fields:
+
+**Trip basics**
+- Title (string, required)
+- Purpose (choice: Tour Leg, Festival, Promo Appearance, Recording Session, Other)
+- Destination city (string)
+- Departure date (date, required)
+- Return date (date, required)
+
+**Travel details**
+- Transportation (choice: Flight, Car Rental, Personal Vehicle)
+- Flight class (choice: Economy, Premium Economy, Business)
+- Rental car size (choice: Compact, Mid-size, Full-size, SUV)
+- Mileage estimate (integer)
+
+**International travel**
+- International trip (true/false)
+- Passport expiration date (date)
+- Visa required (true/false)
+
+**Justification**
+- Business justification (long text, required)
+- Estimated total cost (decimal)
+
+## Form layout
+
+Display fields on the form in exactly the same order they appear in the data model above, grouped into form sections matching the headings (Trip Basics, Travel Details, International Travel, Justification).
+
+## UI policies
+
+- When Transportation is "Flight", show Flight class. Hide Rental car size and Mileage estimate.
+- When Transportation is "Car Rental", show Rental car size. Hide Flight class and Mileage estimate.
+- When Transportation is "Personal Vehicle", show Mileage estimate. Hide Flight class and Rental car size.
+- When International trip is true, show Passport expiration date and Visa required. When false, hide both.
+
+## Access control
+
+- Anyone can read travel requests
+- Submitters can edit their own requests
+- Admins can do everything
+
+## Application menu
+
+Create an Application Menu called "Tour Travel" with one module called "Travel Requests" showing the list view.
+
+## Demo data
+
+Create 3 sample travel requests for Glide Records Music artists:
+- Querystring traveling to Berlin for a festival. International trip, Flight, Business class, passport and visa required.
+- The Rollbacks traveling to Austin for a tour leg. Domestic, Personal Vehicle, with a mileage estimate.
+- Major Outage traveling to London for a tour leg. International trip, Car Rental (Full-size), passport and visa required.
