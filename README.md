@@ -10,14 +10,15 @@ A scoped ServiceNow application for submitting travel requests for Glide Records
 - A **Tour Travel** application menu with a **Travel Requests** list module.
 - Three demo requests for Querystring, The Rollbacks, and Major Outage.
 
-The current implementation does not include an approval workflow, notifications, expense reconciliation, or server-side validation of date order and transportation-specific fields. See the [requirements](docs/requirements.md) and [QA cases](docs/qa-test-cases.md) for scope and known gaps.
+The current implementation does not include an approval workflow, notifications, expense reconciliation, or server-side validation of date order and transportation-specific fields. See the [requirements](docs/V1.0/requirements.md) and [QA cases](docs/V1.0/qa-test-cases.md) for scope and known gaps.
 
 ## Project layout
 
 - `src/fluent/travel-request.now.ts` — application table, form, UI policies, ACLs, menu/module, and demo records.
 - `src/fluent/generated/keys.ts` — generated ServiceNow identifiers; do not edit by hand.
 - `now.config.json` — application scope and name.
-- `docs/` — requirements, designs, QA coverage, and automation instructions.
+- `docs/V1.0/` and `docs/V2.0/` — versioned requirements, designs, and QA coverage.
+- `docs/automation.md` — shared automation instructions.
 
 ## Build and install
 
@@ -38,10 +39,11 @@ Verify the configured instance and application scope before installing. The repo
 
 ## ServiceNow implementation guides
 
-- [Requirements](docs/requirements.md)
-- [Detailed design](docs/detailed-design.md)
-- [Low-level design and build procedures](docs/low-level-design.md)
-- [QA test cases](docs/qa-test-cases.md)
+- [V1.0 requirements](docs/V1.0/requirements.md)
+- [Proposed V2 requirements](docs/V2.0/requirementsV2.md)
+- [V1.0 detailed design](docs/V1.0/detailed-design.md)
+- [V1.0 low-level design and build procedures](docs/V1.0/low-level-design.md)
+- [V1.0 QA test cases](docs/V1.0/qa-test-cases.md)
 - [Automation guide](docs/automation.md)
 
 The same functional design can be implemented from the SDK source in ServiceNow Studio or manually with the platform's table, form, UI policy, ACL, and application module tools. The low-level design describes both paths.

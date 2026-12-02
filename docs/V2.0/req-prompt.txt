@@ -1,0 +1,107 @@
+
+
+
+Implement Phase 1 of Requirements V2 for the Tour Travel Request application.
+
+The scoped app already exists. Use src/fluent/travel-request.now.ts as the primary application source. Preserve the V1 application baseline and do not edit src/fluent/generated/keys.ts by hand.
+
+## Source requirements
+
+- Implement requirements V2-FR-01 through V2-FR-08 and V2-FR-16.
+- Treat docs/V2.0/requirementsV2.md as the requirements source.
+- Use the working assumptions in that document as the initial implementation defaults.
+- Update directly related V2 design and QA documentation as implementation decisions are made.
+
+## Phase 1 scope
+
+### Lifecycle and approvals
+
+Implement these lifecycle states:
+
+- Draft
+- Submitted
+- Pending Approval
+- Approved
+- Rejected
+- Returned for Changes
+- Cancelled
+
+Use the requester's direct manager as the single approver, resolved and snapshotted when the request is submitted. If no manager is configured, reject submission with a clear error.
+
+Submission moves the request through Submitted to Pending Approval. The approver can approve, reject, or return the request for changes. Returned requests can be edited and resubmitted. Rejected requests are final and require a new request. Requesters may cancel before the trip begins.
+
+Record the actor, timestamp, decision, and comments for every lifecycle transition.
+
+### Editing and validation
+
+Submitters can edit drafts and returned requests. Submitted, pending, approved, rejected, and cancelled records cannot be edited by submitters except through an explicitly permitted transition.
+
+Administrators retain support access.
+
+Enforce these server-side rules for UI and non-UI writes:
+
+- Return Date must be on or after Departure Date.
+- Estimated Total Cost and Mileage Estimate must be zero or greater when provided.
+- Flight requires Flight Class on submission.
+- Car Rental requires Rental Car Size on submission.
+- Personal Vehicle requires Mileage Estimate on submission.
+- Irrelevant transportation values must not satisfy required-field validation.
+
+Draft saves may remain incomplete.
+
+### Notifications
+
+Send notifications for:
+
+- Submission confirmation to the requester.
+- Pending approval notice to the assigned approver.
+- Approval, rejection, or return-for-changes notice to the requester.
+
+Notifications must include the request reference and summary, a link to the record, and must not expose sensitive document contents.
+
+### Access and sensitive data
+
+Define requester, approver, travel-administrator, and application-administrator capabilities.
+
+- Requesters may read their own requests.
+- Approvers may read requests assigned to them.
+- Travel administrators may access all requests for operational support.
+- Application administrators retain support access.
+- Authentication and application authorization are required; guest/public access is not allowed.
+- Enforce record and sensitive-field access in server-side authorization, not only through form visibility.
+
+Do not store passport numbers or passport scans in the initial release. Restrict existing international-travel fields to the traveler, assigned approver, and travel administrators. The application must not infer visa eligibility or enforce a passport-validity buffer.
+
+### Initial data model assumptions
+
+- One traveler per request: the requester is the sole traveler.
+- No proxy submission or multiple-travelers support.
+- No multiple approvers, delegated approvals, approval thresholds, or separate cost-center approval rules.
+- Retain requester, manager, department, and cost-center references where available.
+- Snapshot the approver and organizational context when submitted.
+- Keep the existing V1 form and baseline behavior except for approved V2 additions.
+
+## Automated verification
+
+Add focused automated regression coverage under the repository's existing test or automation pattern:
+
+- Lifecycle transitions and invalid transitions.
+- Submission with and without a direct manager.
+- Server-side date and numeric validation.
+- Transportation-specific submission validation.
+- Approval, rejection, and return decisions.
+- Notifications.
+- Role-based record and field access.
+- Synthetic records only.
+- Run in a non-production instance.
+- Clean up only records created by the test.
+
+Do not add real credentials or instance secrets.
+
+## Delivery constraints
+
+- Implement the smallest P1 surface that satisfies V2-FR-01 through V2-FR-08 and V2-FR-16.
+- Preserve existing V1 requirements and demo behavior unless V2 intentionally changes them.
+- Follow existing ServiceNow SDK / Fluent API patterns in this repository.
+- Run npm run build after source changes.
+- Do not run npm run deploy unless the user explicitly requests deployment and confirms a target non-production instance.
