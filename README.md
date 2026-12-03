@@ -13,6 +13,11 @@ A scoped ServiceNow application for submitting travel requests for Glide Records
 - A **Tour Travel** application menu with a **Travel Requests** list module.
 - Three demo requests for Querystring, The Rollbacks, and Major Outage.
 
+## Non-production PDI
+
+- **Tour Travel Request application:** [Open the app record](https://dev497300.service-now.com/sys_app.do?sys_id=369869e01ead438d9e64dcdad313126a)
+- **Travel Requests:** [Open the request list](https://dev497300.service-now.com/x_2329604_tour_tra_travel_request_list.do)
+
 ## Project layout
 
 - `src/fluent/travel-request.now.ts` — Fluent application entry point that exports the focused modules under `src/fluent/`.
