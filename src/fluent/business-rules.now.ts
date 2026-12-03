@@ -102,8 +102,23 @@ if (newState == 'submitted' && (oldState == 'draft' || oldState == 'returned_for
 
 if (oldState == 'pending_approval') {
     var isAssignedApprover = current.approver && current.approver.toString() == currentUserSysId;
-    if (!isAdmin && !isAssignedApprover) {
+    var isCatalogApprovalDecision = false;
+    if (!current.request_item.nil() && !current.approval_task.nil() && (newState == 'approved' || newState == 'rejected')) {
+        var approvalTask = new GlideRecord('sc_task');
+        if (approvalTask.get(current.approval_task) &&
+            approvalTask.request_item.toString() == current.request_item.toString() &&
+            approvalTask.assigned_to.toString() == current.approver.toString() &&
+            approvalTask.approval.toString() == newState) {
+            isCatalogApprovalDecision = true;
+        }
+    }
+    if (!isAdmin && !isAssignedApprover && !isCatalogApprovalDecision) {
         gs.addErrorMessage('Only the assigned approver or an authorized administrator can decide this request.');
+        current.setAbortAction(true);
+    }
+    if (!isAdmin && !current.request_item.nil() && !isCatalogApprovalDecision &&
+        (newState == 'approved' || newState == 'rejected' || newState == 'returned_for_changes')) {
+        gs.addErrorMessage('Use the linked Service Catalog approval task to decide this request.');
         current.setAbortAction(true);
     }
     if (newState == 'approved') {

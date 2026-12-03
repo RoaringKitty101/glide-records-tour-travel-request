@@ -2,6 +2,7 @@ import '@servicenow/sdk/global'
 import { TestSuite } from '@servicenow/sdk/core'
 import {
     travelRequestIntegrationGuardAtfTest,
+    travelRequestCatalogApprovalAtfTest,
     travelRequestRelatedDataAtfTest,
     travelRequestValidationAtfTest,
 } from './atf-tests.now'
@@ -17,4 +18,12 @@ export const tourTravelV2AtfSuite = TestSuite({
         travelRequestRelatedDataAtfTest,
         travelRequestIntegrationGuardAtfTest,
     ],
+})
+
+export const tourTravelV3CatalogApprovalAtfSuite = TestSuite({
+    $id: Now.ID['tour-travel-v3-catalog-approval-atf-suite'],
+    name: 'Tour Travel Request - V3 Catalog Approval',
+    description: 'Synthetic ATF coverage for RITM creation, manager SCTASK approval, and approval decision synchronization.',
+    active: true,
+    tests: [travelRequestCatalogApprovalAtfTest],
 })

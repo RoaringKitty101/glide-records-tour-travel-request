@@ -86,6 +86,16 @@ export const x_2329604_tour_tra_travel_request = Table({
             referenceTable: 'sys_user',
             readOnlyOption: 'strict_read_only',
         }),
+        request_item: ReferenceColumn({
+            label: 'Service Catalog Request Item',
+            referenceTable: 'sc_req_item',
+            readOnlyOption: 'strict_read_only',
+        }),
+        approval_task: ReferenceColumn({
+            label: 'Approval Catalog Task',
+            referenceTable: 'sc_task',
+            readOnlyOption: 'strict_read_only',
+        }),
         department: ReferenceColumn({
             label: 'Department',
             referenceTable: 'cmn_department',

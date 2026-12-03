@@ -1,6 +1,7 @@
 import '@servicenow/sdk/global'
 
 export * from './tables.now'
+export * from './catalog-flows.now'
 export * from './roles.now'
 export * from './business-rules.now'
 export * from './script-includes.now'

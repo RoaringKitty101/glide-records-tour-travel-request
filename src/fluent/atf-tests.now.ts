@@ -223,3 +223,213 @@ describe('Tour Travel Request integration guard', function () {
         })
     }
 )
+
+export const travelRequestCatalogApprovalAtfTest = Test(
+    {
+        $id: Now.ID['travel-request-atf-catalog-approval'],
+        name: 'Tour Travel V3 - Catalog Approval',
+        description: 'Verifies RITM creation, manager SCTASK approval, and decision synchronization using synthetic records.',
+        active: true,
+        failOnServerError: true,
+    },
+    (atf) => {
+        atf.server.runServerSideScript({
+            $id: Now.ID['travel-request-atf-catalog-approval-step'],
+            jasmineVersion: '3.1',
+            script: `
+describe('Tour Travel Request catalog approval', function () {
+    var requestTable = 'x_2329604_tour_tra_travel_request';
+
+    function waitForField(recordId, field, expectedValue, timeoutSeconds) {
+        var deadline = new Date().getTime() + timeoutSeconds * 1000;
+        while (new Date().getTime() < deadline) {
+            var record = new GlideRecord(requestTable);
+            if (record.get(recordId) && record.getValue(field) == expectedValue) {
+                return record;
+            }
+            gs.sleep(1000);
+        }
+        return null;
+    }
+
+    function deleteApprovals(taskId) {
+        var approval = new GlideRecord('sysapproval_approver');
+        approval.addQuery('sysapproval', taskId);
+        approval.query();
+        while (approval.next()) {
+            approval.deleteRecord();
+        }
+    }
+
+    function cleanup(requestId, title) {
+        var request = new GlideRecord(requestTable);
+        var ritmId = '';
+        var taskIds = [];
+        if (request.get(requestId)) {
+            ritmId = request.getValue('request_item') || '';
+            var linkedTask = request.getValue('approval_task');
+            if (linkedTask) {
+                taskIds.push(linkedTask);
+            }
+        }
+
+        if (!ritmId) {
+            var orphanedRitm = new GlideRecord('sc_req_item');
+            orphanedRitm.addQuery('special_instructions', 'Travel Request: ' + title);
+            orphanedRitm.query();
+            if (orphanedRitm.next()) {
+                ritmId = orphanedRitm.getUniqueValue();
+            }
+        }
+
+        if (ritmId) {
+            var task = new GlideRecord('sc_task');
+            task.addQuery('request_item', ritmId);
+            task.query();
+            while (task.next()) {
+                var taskId = task.getUniqueValue();
+                deleteApprovals(taskId);
+                task.deleteRecord();
+            }
+
+            var item = new GlideRecord('sc_req_item');
+            if (item.get(ritmId)) {
+                var requestRecordId = item.getValue('request');
+                item.deleteRecord();
+                if (requestRecordId) {
+                    var serviceRequest = new GlideRecord('sc_request');
+                    if (serviceRequest.get(requestRecordId)) {
+                        serviceRequest.deleteRecord();
+                    }
+                }
+            }
+        }
+
+        for (var i = 0; i < taskIds.length; i++) {
+            deleteApprovals(taskIds[i]);
+            var linkedTask = new GlideRecord('sc_task');
+            if (linkedTask.get(taskIds[i])) {
+                linkedTask.deleteRecord();
+            }
+        }
+
+        var transitions = new GlideRecord('x_2329604_tour_tra_travel_request_transition');
+        transitions.addQuery('request', requestId);
+        transitions.query();
+        while (transitions.next()) {
+            transitions.deleteRecord();
+        }
+
+        if (request.get(requestId)) {
+            request.deleteRecord();
+        }
+    }
+
+    it('creates one RITM and manager SCTASK, then syncs native approval', function () {
+        var requesterId = '';
+        var managerId = '';
+        var requestId = '';
+        var title = 'ATF V3 catalog ' + gs.generateGUID();
+        try {
+            var requester = new GlideRecord('sys_user');
+            requester.addQuery('active', true);
+            requester.addNotNullQuery('manager');
+            requester.orderBy('sys_id');
+            requester.setLimit(1);
+            requester.query();
+            expect(requester.next()).toBe(true);
+            requesterId = requester.getUniqueValue();
+            managerId = requester.getValue('manager');
+
+            var request = new GlideRecord(requestTable);
+            request.initialize();
+            request.setValue('title', title);
+            request.setValue('purpose', 'tour_leg');
+            request.setValue('departure_date', '2031-06-01');
+            request.setValue('return_date', '2031-06-03');
+            request.setValue('transportation', 'personal_vehicle');
+            request.setValue('mileage_estimate', '100');
+            request.setValue('business_justification', 'ATF synthetic V3 approval record');
+            request.setValue('requester', requesterId);
+            request.setValue('state', 'draft');
+            requestId = request.insert();
+            expect(requestId).toBeTruthy();
+
+            request.get(requestId);
+            request.setValue('state', 'submitted');
+            expect(request.update()).toBeTruthy();
+
+            var linkedRequest = null;
+            var deadline = new Date().getTime() + 60000;
+            while (!linkedRequest && new Date().getTime() < deadline) {
+                var currentRequest = new GlideRecord(requestTable);
+                if (currentRequest.get(requestId) && currentRequest.getValue('request_item')) {
+                    linkedRequest = currentRequest;
+                    break;
+                }
+                gs.sleep(1000);
+            }
+            expect(linkedRequest).toBeTruthy();
+            var ritmId = linkedRequest ? linkedRequest.getValue('request_item') : '';
+
+            var taskId = '';
+            deadline = new Date().getTime() + 60000;
+            while (!taskId && new Date().getTime() < deadline) {
+                var taskRequest = new GlideRecord(requestTable);
+                if (taskRequest.get(requestId)) {
+                    taskId = taskRequest.getValue('approval_task') || '';
+                }
+                if (!taskId) {
+                    gs.sleep(1000);
+                }
+            }
+            expect(taskId).toBeTruthy();
+
+            if (taskId) {
+                var task = new GlideRecord('sc_task');
+                expect(task.get(taskId)).toBe(true);
+                expect(task.getValue('request_item')).toBe(ritmId);
+                expect(task.getValue('assigned_to')).toBe(managerId);
+            }
+
+            var approvalId = '';
+            deadline = new Date().getTime() + 60000;
+            while (!approvalId && new Date().getTime() < deadline) {
+                var approval = new GlideRecord('sysapproval_approver');
+                approval.addQuery('sysapproval', taskId);
+                approval.addQuery('approver', managerId);
+                approval.addQuery('state', 'requested');
+                approval.query();
+                if (approval.next()) {
+                    approvalId = approval.getUniqueValue();
+                } else {
+                    gs.sleep(1000);
+                }
+            }
+            expect(approvalId).toBeTruthy();
+
+            if (approvalId) {
+                var managerApproval = new GlideRecord('sysapproval_approver');
+                expect(managerApproval.get(approvalId)).toBe(true);
+                managerApproval.setValue('state', 'approved');
+                expect(managerApproval.update()).toBeTruthy();
+            }
+
+            var approvedRequest = waitForField(requestId, 'state', 'approved', 60);
+            expect(approvedRequest).toBeTruthy();
+
+            var duplicateCheck = new GlideRecord('sc_req_item');
+            duplicateCheck.addQuery('special_instructions', 'Travel Request: ' + title);
+            duplicateCheck.query();
+            expect(duplicateCheck.getRowCount()).toBe(1);
+        } finally {
+            if (requestId) {
+                cleanup(requestId, title);
+            }
+        }
+    });
+});
+`,
+        })
+    }
+)

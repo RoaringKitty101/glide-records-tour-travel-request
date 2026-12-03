@@ -33,9 +33,21 @@ declare global {
                         table: 'sys_atf_test_suite'
                         id: '5d048d33f50547579aa77034cd7f5ef0'
                     }
+                    'tour-travel-v3-catalog-approval-atf-suite': {
+                        table: 'sys_atf_test_suite'
+                        id: '9083d4dcf9bf475c93315193e82ed75c'
+                    }
                     'travel-request-approve-action': {
                         table: 'sys_ui_action'
                         id: '174999b2fae345e6bea4163f8128540c'
+                    }
+                    'travel-request-atf-catalog-approval': {
+                        table: 'sys_atf_test'
+                        id: '55a4fd8c0a9c42d8ad1f1c9bec29dddc'
+                    }
+                    'travel-request-atf-catalog-approval-step': {
+                        table: 'sys_atf_step'
+                        id: '120da691aa694907b23969e49bc27d05'
                     }
                     'travel-request-atf-integration-guard': {
                         table: 'sys_atf_test'
@@ -149,6 +161,62 @@ declare global {
                         table: 'sys_app_module'
                         id: '7aa96af4a1ce4a83920d67c8b22f4b0c'
                     }
+                    'v3-ask-manager-to-approve-travel-request': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '5f3e5d3edf744df6912cce1301a8b768'
+                    }
+                    'v3-create-travel-request-approval-task': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '8c35d3f9a30a4de28b26be51a8fd8ef9'
+                    }
+                    'v3-create-travel-request-ritm': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'bccd6228c208444ba03004fb5441315b'
+                    }
+                    'v3-find-travel-request-before-order': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'b4c826dcea3647a7b43a03e5c9f48249'
+                    }
+                    'v3-find-travel-request-for-ritm': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'c6154a1e2d4a403db47ea35d4597ad32'
+                    }
+                    'v3-get-travel-request-catalog-variables': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'a5abccfb79b545448da9f791d5ff624d'
+                    }
+                    'v3-link-travel-request-approval-task': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'd984af82a76a4849b96d8826a39c2906'
+                    }
+                    'v3-link-travel-request-ritm': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'ca6e7875981c4d7c90dd19a81b25a3b3'
+                    }
+                    'v3-submit-travel-request-to-catalog-flow': {
+                        table: 'sys_hub_flow'
+                        id: 'ccbcbc2bf63b44e6af979c8b6774c748'
+                    }
+                    'v3-submit-travel-request-to-catalog-trigger': {
+                        table: 'sys_hub_trigger_instance_v2'
+                        id: '19c4f77c8abd4e87972bf14048a625bc'
+                    }
+                    'v3-sync-travel-request-decision': {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '9b18ef43288b4a08932e7b8bda49be98'
+                    }
+                    'v3-tour-travel-request-catalog-item': {
+                        table: 'sc_cat_item'
+                        id: 'f822b93ed3754c8db40e90306da6c9ad'
+                    }
+                    'v3-travel-request-catalog-approval-flow': {
+                        table: 'sys_hub_flow'
+                        id: 'a3f7345ad63940ed8e20eb007e53cd67'
+                    }
+                    'v3-travel-request-catalog-approval-trigger': {
+                        table: 'sys_hub_trigger_instance_v2'
+                        id: '436bc5be76884b0588c4e68a75617717'
+                    }
                 }
                 composite: [
                     {
@@ -216,6 +284,15 @@ declare global {
                             name: 'x_2329604_tour_tra_travel_request_traveler'
                             element: 'request'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '098a211ced974c2799d811f259b9f67b'
+                        key: {
+                            id: '120da691aa694907b23969e49bc27d05'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
                         }
                     },
                     {
@@ -544,6 +621,15 @@ declare global {
                                 }
                             }
                             element: 'traveler_role'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '2278291bc1314075931e31a4f849f8b0'
+                        key: {
+                            name: 'x_2329604_tour_tra_travel_request'
+                            element: 'request_item'
+                            language: 'en'
                         }
                     },
                     {
@@ -1966,6 +2052,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_atf_test_suite_test'
+                        id: '8f1031ff0d254754b4a2533528b711e7'
+                        key: {
+                            test_suite: '9083d4dcf9bf475c93315193e82ed75c'
+                            test: '55a4fd8c0a9c42d8ad1f1c9bec29dddc'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: '8f17528f92e94536bd2790f768652900'
                         key: {
@@ -2114,6 +2208,14 @@ declare global {
                         id: '9986c10d752543c1b750ea0b062b731c'
                         key: {
                             name: 'x_2329604_tour_tra.requester'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9a6c67bfb49642eaa021f0362426ac24'
+                        key: {
+                            document_key: '120da691aa694907b23969e49bc27d05'
+                            variable: '42f2564b73031300440211d8faf6a777'
                         }
                     },
                     {
@@ -2338,6 +2440,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: 'a987e314c3534643b8e543098b035587'
+                        key: {
+                            name: 'x_2329604_tour_tra_travel_request'
+                            element: 'request_item'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: 'ab93ce9fa7464d82b489edb21eeb732a'
                         key: {
                             name: 'x_2329604_tour_tra_travel_request'
@@ -2501,6 +2611,14 @@ declare global {
                             }
                             element: 'passport_expiration_date'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b338e0c6a72648fa917313ee1fef7209'
+                        key: {
+                            document_key: '120da691aa694907b23969e49bc27d05'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -3181,6 +3299,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'd887fbe1046f4aa4bb8d5aa96360cea9'
+                        key: {
+                            name: 'x_2329604_tour_tra_travel_request'
+                            element: 'approval_task'
+                        }
+                    },
+                    {
+                        table: 'item_option_new'
+                        id: 'd9008e161d554ad1b7c4f828861fc001'
+                        key: {
+                            cat_item: 'f822b93ed3754c8db40e90306da6c9ad'
+                            variable_set: 'NULL'
+                            name: 'travel_request_id'
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: 'd93638db8df5464dbb05901769b751d7'
                         key: {
@@ -3660,6 +3795,15 @@ declare global {
                         key: {
                             name: 'x_2329604_tour_tra_travel_request'
                             element: 'approver'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f6102793e5394d1f8255cb7812e40c0f'
+                        key: {
+                            name: 'x_2329604_tour_tra_travel_request'
+                            element: 'approval_task'
+                            language: 'en'
                         }
                     },
                     {

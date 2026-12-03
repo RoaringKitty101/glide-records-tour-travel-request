@@ -25,7 +25,7 @@ export const approveTravelRequestAction = UiAction({
     active: true,
     form: { showButton: true, style: 'primary' },
     showUpdate: true,
-    condition: "current.state == 'pending_approval'",
+    condition: "current.state == 'pending_approval' && current.request_item.nil()",
     roles: [travelRequestApproverRole, 'admin'],
     script: `current.state = 'approved';`,
 })
@@ -38,7 +38,7 @@ export const rejectTravelRequestAction = UiAction({
     active: true,
     form: { showButton: true, style: 'destructive' },
     showUpdate: true,
-    condition: "current.state == 'pending_approval'",
+    condition: "current.state == 'pending_approval' && current.request_item.nil()",
     roles: [travelRequestApproverRole, 'admin'],
     script: `current.state = 'rejected';`,
 })
@@ -51,7 +51,7 @@ export const returnTravelRequestAction = UiAction({
     active: true,
     form: { showButton: true },
     showUpdate: true,
-    condition: "current.state == 'pending_approval'",
+    condition: "current.state == 'pending_approval' && current.request_item.nil()",
     roles: [travelRequestApproverRole, 'admin'],
     script: `current.state = 'returned_for_changes';`,
 })
