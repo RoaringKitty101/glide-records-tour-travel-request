@@ -49,7 +49,7 @@ Provider-integration tests must run against an approved non-production endpoint 
 ## Current test status
 
 - **Local:** `docs/scripts/validate.ps1` / `npm run build` is available and build-only.
-- **ServiceNow instance (2026-12-02):** Deployed to the confirmed non-production PDI `https://dev497300.service-now.com`. V2 Regression passed (3 passed, 0 failed, 0 errors): [suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=db4932af83749f1046bca4d0deaad3ef). V3 Catalog Approval passed (1 passed, 0 failed, 0 errors): [suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=7069baaf83749f1046bca4d0deaad3d4).
+- **ServiceNow instance (2026-12-02):** The updated application, including the Tour Travel Operations workspace, was installed to the confirmed non-production PDI `https://dev497300.service-now.com`; the installer reported 2/2 Flows activated. V2 Regression passed (3 passed, 0 failed, 0 errors): [latest suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=f39c07a383389f1046bca4d0deaad3e7). V3 Catalog Approval passed (1 passed, 0 failed, 0 errors): [latest suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=2bbc03e383389f1046bca4d0deaad32e). The workspace route was installed but not visually verified in the browser during this run; role-specific route/list checks remain manual.
 - **External integration:** No provider is selected or configured by default. The integration adapter requires an approved provider REST Message and must be tested separately in a non-production environment.
 
 ## Installation safety

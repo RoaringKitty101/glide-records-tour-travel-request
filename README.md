@@ -11,16 +11,19 @@ A scoped ServiceNow application for submitting travel requests for Glide Records
 - A dedicated catalog item and Flow Designer orchestration that creates an RITM and manager-assigned SCTASK; native task approval updates the Travel Request.
 - Supporting traveler, cost, booking, and integration metadata tables, plus V2 and V3 ATF suites.
 - A **Tour Travel** application menu with a **Travel Requests** list module.
+- A role-restricted **Tour Travel Operations** workspace for approvals, requests, and travel administration.
 - Three demo requests for Querystring, The Rollbacks, and Major Outage.
 
 ## Non-production PDI
 
 - **Tour Travel Request application:** [Open the app record](https://dev497300.service-now.com/sys_app.do?sys_id=369869e01ead438d9e64dcdad313126a)
 - **Travel Requests:** [Open the request list](https://dev497300.service-now.com/x_2329604_tour_tra_travel_request_list.do)
+- **Tour Travel Operations workspace:** [Open the workspace](https://dev497300.service-now.com/now/tour-travel-operations/home) (requires an approver or administrator role)
 
 ## Project layout
 
 - `src/fluent/travel-request.now.ts` — Fluent application entry point that exports the focused modules under `src/fluent/`.
+- `src/fluent/workspace.now.ts` — operations workspace, role-filtered lists, and route access control (`/now/tour-travel-operations` after installation).
 - `src/fluent/generated/keys.ts` — generated ServiceNow identifiers; do not edit by hand.
 - `now.config.json` — application scope and name.
 - `docs/V1.0/`, `docs/V2.0/`, and `docs/V3.0/` — versioned requirements, designs, and QA coverage.
@@ -42,6 +45,8 @@ npm run deploy
 ```
 
 Verify the configured instance and application scope before installing. The repository does not contain instance credentials. A local build check is available at [docs/scripts/validate.ps1](docs/scripts/validate.ps1).
+
+The Tour Travel Operations workspace was installed to the non-production PDI on 2026-12-02. The route and role restrictions are defined in `src/fluent/workspace.now.ts`.
 
 ## ServiceNow implementation guides
 

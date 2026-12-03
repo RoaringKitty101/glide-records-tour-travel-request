@@ -25,9 +25,193 @@ declare global {
                         table: 'sys_module'
                         id: 'f0be100551ad4e60b7f52f60be46a804'
                     }
+                    'tour-travel-administrator-applicability': {
+                        table: 'sys_ux_applicability'
+                        id: 'eac8e860033c47568b479c63fd50ddd1'
+                    }
+                    'tour-travel-all-requests-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'ea581bc3083249ceafa5c844397220aa'
+                    }
+                    'tour-travel-all-requests-list': {
+                        table: 'sys_ux_list'
+                        id: '2b703e8257a4448380d16ac1e3cb4d3d'
+                    }
+                    'tour-travel-approval-tasks-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'b034847eee8940b5b5739f80d577bfb6'
+                    }
+                    'tour-travel-approval-tasks-list': {
+                        table: 'sys_ux_list'
+                        id: 'ec284bcbced34d51939ada9365809aac'
+                    }
+                    'tour-travel-approvals-category': {
+                        table: 'sys_ux_list_category'
+                        id: '234a8def7aac4b978f1a2f7170abbe3c'
+                    }
+                    'tour-travel-approved-trips-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '1f678b3ebeea4e6497d2d35ed6a906cf'
+                    }
+                    'tour-travel-approved-trips-list': {
+                        table: 'sys_ux_list'
+                        id: '2df1d78943994c96a6873c58ae273eac'
+                    }
+                    'tour-travel-bookings-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '49edba8321fa427ca0531870f6a035e4'
+                    }
+                    'tour-travel-bookings-list': {
+                        table: 'sys_ux_list'
+                        id: '15d141cc2ab742ba905a341fc4376515'
+                    }
+                    'tour-travel-costs-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '87d20b3dd27d4444ab7c80cf58dd74a6'
+                    }
+                    'tour-travel-costs-list': {
+                        table: 'sys_ux_list'
+                        id: '33d62774efbd41ed9b6ee0a4e58eefab'
+                    }
+                    'tour-travel-integrations-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'c3e46e8c22ec44e39f923783f11baa55'
+                    }
+                    'tour-travel-integrations-list': {
+                        table: 'sys_ux_list'
+                        id: '4790bac898f64a5aadb3c210f9030c4e'
+                    }
                     'tour-travel-menu': {
                         table: 'sys_app_application'
                         id: 'f5e483e4ba99406ca1acd7ef9b65294f'
+                    }
+                    'tour-travel-operations-applicability': {
+                        table: 'sys_ux_applicability'
+                        id: 'f6ed9870894a41f98c933a8ee1e6a9cb'
+                    }
+                    'tour-travel-operations-category': {
+                        table: 'sys_ux_list_category'
+                        id: '159d24408e8240a185543ab4dd9fc996'
+                    }
+                    'tour-travel-operations-list-config': {
+                        table: 'sys_ux_list_menu_config'
+                        id: 'be53a81e13424f7197ba156b35481c0c'
+                    }
+                    'tour-travel-operations-workspace': {
+                        table: 'sys_ux_page_registry'
+                        id: 'd00377e9f230476cbbaf1c4764ac0cf7'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_app_config_workspace': {
+                        table: 'sys_ux_app_config'
+                        id: '0ab344bf35674dd8aa45fad0afd4a11b'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_app_route_home': {
+                        table: 'sys_ux_app_route'
+                        id: 'c4713f03356b40ffb984de2735c7b02d'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_app_route_list': {
+                        table: 'sys_ux_app_route'
+                        id: '49b44bfadd7e45b69656f3174f2bc4bc'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_app_route_record': {
+                        table: 'sys_ux_app_route'
+                        id: '75412bd4e55545ed9c74e9a1bfc4b041'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_app_route_simple-list': {
+                        table: 'sys_ux_app_route'
+                        id: 'e802e014e4a34ddfb18197191dd81a93'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_macroponent_record': {
+                        table: 'sys_ux_macroponent'
+                        id: '7478b9d935544ea09f5036135d8fb93a'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_chrome_footer': {
+                        table: 'sys_ux_page_property'
+                        id: 'e59f87ab13f644c5abe04189c77131c5'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_chrome_header': {
+                        table: 'sys_ux_page_property'
+                        id: 'fa57438704c540b88de8cf2d76a2cb1d'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_chrome_tab': {
+                        table: 'sys_ux_page_property'
+                        id: '6173d76a7ae34f4ba78de3b61e112234'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_chrome_toolbar': {
+                        table: 'sys_ux_page_property'
+                        id: '4ae086b565274bda98d3245269c2cfb9'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_listConfigId': {
+                        table: 'sys_ux_page_property'
+                        id: '1eb146f8715644ab87f715b23466419d'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_view': {
+                        table: 'sys_ux_page_property'
+                        id: '9d218af8fd6a4b18a4ef7b48a4bef816'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_page_property_wbApplicabilityConfigId': {
+                        table: 'sys_ux_page_property'
+                        id: 'd4a9bea8cc76461da752d40b2c5a1921'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_registry_m2m_category_unifiedNav': {
+                        table: 'sys_ux_registry_m2m_category'
+                        id: '5b569661a6b54db79d5c8ed35c83ef47'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_home': {
+                        table: 'sys_ux_screen'
+                        id: '298da330d6e945ed9369b58123c8650b'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_list': {
+                        table: 'sys_ux_screen'
+                        id: '3712a60815864d9a93c027108b5929cc'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_record': {
+                        table: 'sys_ux_screen'
+                        id: 'f00036ee498547daa1d0c5ced1740a36'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_simple-list': {
+                        table: 'sys_ux_screen'
+                        id: '2e24ea104564442082a2cc8899e92f9f'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_type_home': {
+                        table: 'sys_ux_screen_type'
+                        id: '8c87f406eca9443c9836cdcc35fbeb1f'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_type_list': {
+                        table: 'sys_ux_screen_type'
+                        id: '66903e6030624fbc9ccf15f9b2b8bb1f'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_type_record': {
+                        table: 'sys_ux_screen_type'
+                        id: 'b17a19a2a8e14003817552cf031585a5'
+                    }
+                    'tour-travel-operations-workspace_sys_ux_screen_type_simple-list': {
+                        table: 'sys_ux_screen_type'
+                        id: 'ac69c962ced04ce6bbaed54e91e6b359'
+                    }
+                    'tour-travel-operations-workspace-route-acl': {
+                        table: 'sys_security_acl'
+                        id: '655cf86d1e8f48eb9b4f01dc6831d978'
+                    }
+                    'tour-travel-pending-requests-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: 'b1617e41e73f4b4699b2acb01fa77c14'
+                    }
+                    'tour-travel-pending-requests-list': {
+                        table: 'sys_ux_list'
+                        id: '03739ac4c4f94b61afeb13ec2582f4ca'
+                    }
+                    'tour-travel-requests-category': {
+                        table: 'sys_ux_list_category'
+                        id: '581d4fdd4e7b47b6a8c5669b5ee2f395'
+                    }
+                    'tour-travel-travelers-access': {
+                        table: 'sys_ux_applicability_m2m_list'
+                        id: '41b8cf2f92b1489eaaef8db23400f190'
+                    }
+                    'tour-travel-travelers-list': {
+                        table: 'sys_ux_list'
+                        id: 'f7426e38600643f993165eedef836de2'
                     }
                     'tour-travel-v2-atf-suite': {
                         table: 'sys_atf_test_suite'
@@ -970,6 +1154,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '37753982e7664cddb9cce5a15a2bc3a2'
+                        key: {
+                            sys_security_acl: '655cf86d1e8f48eb9b4f01dc6831d978'
+                            sys_user_role: {
+                                id: '1f1566329fa74058b85137e062d74226'
+                                key: {
+                                    name: 'x_2329604_tour_tra.approver'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: '3823ae027cc84cacb60c8e8a7cd71b23'
                         key: {
@@ -1492,6 +1689,19 @@ declare global {
                         key: {
                             document_key: '3aa4f6beb07041baa8edb00ce5a5095d'
                             variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '656dcde396af40ca8b8326a361b3b21c'
+                        key: {
+                            sys_security_acl: '655cf86d1e8f48eb9b4f01dc6831d978'
+                            sys_user_role: {
+                                id: '3823ae027cc84cacb60c8e8a7cd71b23'
+                                key: {
+                                    name: 'x_2329604_tour_tra.travel_administrator'
+                                }
+                            }
                         }
                     },
                     {
@@ -2179,6 +2389,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '962b564fc2334010bc92f615150d6118'
+                        key: {
+                            sys_security_acl: '655cf86d1e8f48eb9b4f01dc6831d978'
+                            sys_user_role: {
+                                id: 'fc475d43962e45b4984e07ccdb585e91'
+                                key: {
+                                    name: 'admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '962c67ec9071408baded254de19c9ff4'
                         key: {
@@ -2208,6 +2431,19 @@ declare global {
                         id: '9986c10d752543c1b750ea0b062b731c'
                         key: {
                             name: 'x_2329604_tour_tra.requester'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '9a1a4a91131a470d9fdd247f0a69b14f'
+                        key: {
+                            sys_security_acl: '655cf86d1e8f48eb9b4f01dc6831d978'
+                            sys_user_role: {
+                                id: 'd93638db8df5464dbb05901769b751d7'
+                                key: {
+                                    name: 'x_2329604_tour_tra.application_administrator'
+                                }
+                            }
                         }
                     },
                     {

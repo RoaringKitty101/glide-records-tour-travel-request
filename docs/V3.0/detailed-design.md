@@ -4,6 +4,16 @@
 
 V3 adds a Service Catalog request and a native manager approval task to the existing Travel Request submission path. The V2 direct-manager assumption remains in effect: the manager captured in `manager_snapshot` and `approver` at submission is the sole approver.
 
+## Tour Travel Operations workspace
+
+The `Tour Travel Operations` workspace is available at `/now/tour-travel-operations/home` after installation. Its list navigation is organized into:
+
+- **Approvals:** pending Travel Requests and manager approval SCTASKs.
+- **Travel Requests:** all requests and approved trips.
+- **Operations:** travelers, costs, bookings, and integration activity.
+
+Approvers can see the approval and request lists. Travel administrators, application administrators, and ServiceNow administrators can also see the supporting operations lists. A `ux_route` ACL restricts workspace-route access to those roles. List applicability controls navigation visibility only; existing table ACLs continue to control which records a user can read.
+
 ## Processing
 
 1. The V2 server-side submission rule validates the Travel Request, captures the manager, and changes the state to `pending_approval`.
@@ -26,7 +36,7 @@ For V3-linked requests, requester-facing approval, rejection, and return actions
 
 ## Deployment and verification
 
-V3 was deployed to the confirmed non-production PDI on 2026-12-02. The SDK build passed, and the V3 Catalog Approval ATF suite passed with 1 test passed, 0 failed, and 0 errors. The V2 Regression suite also passed with 3 tests passed, 0 failed, and 0 errors.
+V3 and the Tour Travel Operations workspace were deployed to the confirmed non-production PDI on 2026-12-02. The SDK build and installation completed; the installer reported both Flows activated. The latest V3 Catalog Approval ATF suite passed with 1 test passed, 0 failed, and 0 errors. The latest V2 Regression suite passed with 3 tests passed, 0 failed, and 0 errors. The workspace route and role-specific list visibility were not visually verified in this run and remain manual checks.
 
-- [V3 Catalog Approval suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=7069baaf83749f1046bca4d0deaad3d4)
-- [V2 Regression suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=db4932af83749f1046bca4d0deaad3ef)
+- [Latest V3 Catalog Approval suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=2bbc03e383389f1046bca4d0deaad32e)
+- [Latest V2 Regression suite result](https://dev497300.service-now.com/sys_atf_test_suite_result.do?sys_id=f39c07a383389f1046bca4d0deaad3e7)
